@@ -32,6 +32,19 @@
   .glass:hover,.glass:active{background:rgba(255,255,255,.55);box-shadow:0 12px 30px rgba(15,23,42,.22)}
   @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){.glass{animation:none;opacity:1}}
+  .stage{padding:110px 0 20px}
+  .birds{position:absolute;left:0;right:0;top:0;height:140px;z-index:3;pointer-events:none}
+  .bird{position:absolute;left:0;top:0;width:30px;height:18px;color:#35512d;will-change:transform}
+  .bird path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:flap .5s ease-in-out infinite alternate}
+  @keyframes flap{from{d:path("M2 3 Q9 2 15 11 Q21 2 28 3")}to{d:path("M2 14 Q9 7 15 11 Q21 7 28 14")}}
+  .scene{position:relative;height:280px;overflow:hidden;background:linear-gradient(#F4F4F4,#e3eedc)}
+  .scene svg.waves{position:absolute;left:0;bottom:-1px;width:200%;height:170px}
+  .w1{animation:slide 18s linear infinite}.w2{animation:slide 12s linear infinite reverse}.w3{animation:slide 8s linear infinite}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  .slogan{position:absolute;inset:36px 16px auto;text-align:center;font-size:20px;font-weight:800;color:#35512d}
+  .leaf{position:absolute;top:-24px;color:#74b72e;opacity:0;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translate(60px,300px) rotate(360deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.bird path,.waves,.leaf{animation:none!important}.leaf{display:none}}
 </style>
 </head>
 <body>
@@ -59,11 +72,21 @@
 
     <div class="stage lg:flex-1">
       <video autoplay loop muted playsinline src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/floating_island_bg_hero.mp4"></video>
+      <div class="birds" id="birds" aria-hidden="true"></div>
       <div class="glass-grid" id="glassLinks" dir="rtl"></div>
     </div>
   </div>
 </section>
 
+<section class="scene">
+  <p class="slogan" dir="rtl">🌿 اینجا همه با همیم 🌿</p>
+  <div id="leaves" aria-hidden="true"></div>
+  <div aria-hidden="true">
+    <svg class="waves w1" viewBox="0 0 2400 170" preserveAspectRatio="none"><path d="M0 60 Q150 15 300 60 T600 60 Q750 15 900 60 T1200 60 Q1350 15 1500 60 T1800 60 Q1950 15 2100 60 T2400 60 V170 H0Z" fill="#a9cd92"/></svg>
+    <svg class="waves w2" viewBox="0 0 2400 170" preserveAspectRatio="none"><path d="M0 95 Q150 55 300 95 T600 95 Q750 55 900 95 T1200 95 Q1350 55 1500 95 T1800 95 Q1950 55 2100 95 T2400 95 V170 H0Z" fill="#5C7D52"/></svg>
+    <svg class="waves w3" viewBox="0 0 2400 170" preserveAspectRatio="none"><path d="M0 130 Q150 100 300 130 T600 130 Q750 100 900 130 T1200 130 Q1350 100 1500 130 T1800 130 Q1950 100 2100 130 T2400 130 V170 H0Z" fill="#0F172A"/></svg>
+  </div>
+</section>
 </main>
 
 <footer class="bg-[#0F172A] text-gray-400 py-14">
@@ -110,6 +133,28 @@
   document.getElementById('glassLinks').innerHTML = [...main, ...proj].map((c,n) => `
     <a href="${c.u}" target="_blank" rel="noopener" class="glass" style="animation-delay:${(0.4+n*0.35).toFixed(2)}s">${svg(c.i,20)}<span>${c.t}</span></a>`).join('');
   hydrate();
+
+  document.getElementById('leaves').innerHTML = Array.from({length:12},(_,i)=>
+    `<span class="leaf" style="left:${(i*8.3+2).toFixed(1)}%;animation-duration:${7+i%5}s;animation-delay:-${(i*1.7)%9}s">${svg('leaf',14+(i%3)*4)}</span>`).join('');
+
+  const box = document.getElementById('birds');
+  const birds = Array.from({length:9},(_,i)=>{
+    box.insertAdjacentHTML('beforeend','<svg class="bird" viewBox="0 0 30 18"><path d="M2 3 Q9 2 15 11 Q21 2 28 3"/></svg>');
+    const el = box.lastElementChild;
+    el.firstElementChild.style.animationDelay = `-${i*0.13}s`;
+    return el;
+  });
+  const fly = ms => {
+    const w = box.clientWidth;
+    birds.forEach((el,i)=>{
+      const a = ms/1600 + i*0.42 + (i%2)*0.15;
+      const x = w/2 - 15 + Math.cos(a)*Math.min(w*0.4,240);
+      const y = 55 + Math.sin(a)*34 + (i%3)*9;
+      el.style.transform = `translate(${x}px,${y}px) scale(${0.75 + (Math.sin(a)+1)*0.2})`;
+    });
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches) requestAnimationFrame(fly);
+  };
+  requestAnimationFrame(fly);
 </script>
 </body>
 </html>
