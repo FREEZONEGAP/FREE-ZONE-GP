@@ -19,6 +19,19 @@
   html{scroll-behavior:smooth}
   body{background:#F4F4F4;color:#111827;font-family:'Inter',Tahoma,sans-serif}
   .dots{background-image:radial-gradient(#5C7D52 2px,transparent 2px);background-size:40px 40px;opacity:.15}
+  .stage{position:relative;z-index:10;width:100%;min-height:520px;display:flex;align-items:center;justify-content:center}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
+  .glass-grid{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;max-width:440px}
+  .glass{width:calc(50% - 6px);display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:18px;
+    background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.75);
+    -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+    box-shadow:0 8px 24px rgba(15,23,42,.14),inset 0 1px 0 rgba(255,255,255,.7);
+    color:#0F172A;font-size:14px;font-weight:700;text-align:center;opacity:0;
+    animation:pop .6s ease forwards;transition:background .3s,box-shadow .3s}
+  .glass svg{color:#4a6541;flex:none}
+  .glass:hover,.glass:active{background:rgba(255,255,255,.55);box-shadow:0 12px 30px rgba(15,23,42,.22)}
+  @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.glass{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -30,10 +43,6 @@
       <span class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center"><svg class="ic" data-i="leaf" width="20" height="20"></svg></span>
       Free Zone
     </a>
-    <nav class="hidden md:flex items-center gap-10 text-sm font-medium text-gray-600">
-      <a href="#links" class="hover:text-brand transition-all duration-300">Links</a>
-      <a href="#community" class="hover:text-brand transition-all duration-300">Community</a>
-    </nav>
     <a href="https://t.me/FREEZONE_REG_BOT" target="_blank" rel="noopener" class="bg-brand hover:bg-brandDark text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-lg shadow-green-900/20 transition-all duration-300 ease-in-out">Get Started</a>
   </div>
 </header>
@@ -41,60 +50,20 @@
 <main>
 <!-- HERO -->
 <section class="relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-8 min-h-[calc(100vh-100px)] pt-28 pb-12 flex items-center relative">
-    <video class="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] h-[420px] md:w-[560px] md:h-[560px] lg:w-[700px] lg:h-[700px] object-contain mix-blend-multiply opacity-30 md:opacity-100 pointer-events-none"
-      autoplay loop muted playsinline
-      src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/floating_island_bg_hero.mp4"></video>
-
-    <div class="relative z-10 w-full lg:w-[55%]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 min-h-[calc(100vh-100px)] pt-28 pb-12 flex flex-col lg:flex-row items-center gap-8 relative">
+    <div class="relative z-10 w-full lg:w-[45%]">
       <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand mb-5">Welcome to</p>
       <h1 class="text-[3rem] sm:text-[4rem] lg:text-[5.5rem] font-extrabold leading-[1.1] tracking-tight text-[#0F172A]">Free <span class="text-brand">Zone</span></h1>
       <p class="mt-6 text-lg text-gray-600 max-w-md" dir="rtl">همه‌ی لینک‌های گروه، یک‌جا و در دسترس.</p>
-      <a href="#links" class="mt-10 inline-flex items-center gap-3 bg-brand hover:bg-brandDark text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-green-900/20 hover:shadow-xl transition-all duration-300 ease-in-out">
-        Explore Links <svg class="ic" data-i="arrow" width="20" height="20"></svg>
-      </a>
+    </div>
 
-      <div class="mt-16">
-        <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Find us on</p>
-        <div class="flex flex-wrap gap-x-8 gap-y-3 text-gray-500 font-semibold grayscale">
-          <a href="https://t.me/free_zone111" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="send" width="18" height="18"></svg>Telegram</a>
-          <a href="https://ble.ir/freezone1" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="chat" width="18" height="18"></svg>Bale</a>
-          <a href="https://platoapp.com/link/2mhtym4omn75p" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="star" width="18" height="18"></svg>Plato</a>
-          <a href="https://meet.google.com/buh-uwii-vtu" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-brand transition-all duration-300"><svg class="ic" data-i="video" width="18" height="18"></svg>Meet</a>
-        </div>
-      </div>
+    <div class="stage lg:flex-1">
+      <video autoplay loop muted playsinline src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/floating_island_bg_hero.mp4"></video>
+      <div class="glass-grid" id="glassLinks" dir="rtl"></div>
     </div>
   </div>
 </section>
 
-<!-- LINKS (4 cards) -->
-<section id="links" class="relative bg-[#FAFAFA] py-24 md:py-28 overflow-hidden">
-  <div class="absolute inset-0 dots"></div>
-  <div class="absolute -top-40 -left-40 w-[420px] h-[420px] rounded-full border border-brand/20"></div>
-  <div class="absolute -bottom-48 -right-48 w-[520px] h-[520px] rounded-full border border-brand/20"></div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-8">
-    <div class="text-center mb-20">
-      <div class="inline-flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-widest text-brand">
-        <span class="w-10 h-px bg-brand/40"></span>FREE <svg class="ic" data-i="leaf" width="16" height="16"></svg> ZONE<span class="w-10 h-px bg-brand/40"></span>
-      </div>
-      <h2 class="mt-5 text-4xl sm:text-[2.75rem] font-extrabold tracking-tight text-[#0F172A] leading-tight">Main Links</h2>
-    </div>
-    <div id="mainCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-16"></div>
-  </div>
-</section>
-
-<!-- COMMUNITY (3 cards) -->
-<section id="community" class="py-24 md:py-28">
-  <div class="max-w-7xl mx-auto px-4 sm:px-8">
-    <div class="flex items-end justify-between mb-12 gap-4">
-      <div>
-        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand mb-3">Community</p>
-        <h2 class="text-4xl sm:text-[2.75rem] font-extrabold tracking-tight text-[#0F172A] leading-tight">Join &amp; Share</h2>
-      </div>
-    </div>
-    <div id="projCards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-  </div>
-</section>
 </main>
 
 <footer class="bg-[#0F172A] text-gray-400 py-14">
@@ -102,7 +71,6 @@
     <div class="flex items-center gap-2 text-white font-extrabold text-xl tracking-tight">
       <span class="w-9 h-9 rounded-xl bg-brand flex items-center justify-center"><svg class="ic" data-i="leaf" width="20" height="20"></svg></span>Free Zone
     </div>
-    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm" id="footLinks" dir="rtl"></div>
   </div>
   <p class="max-w-7xl mx-auto px-4 sm:px-8 mt-10 text-xs text-gray-500">&copy; Free Zone</p>
 </footer>
@@ -139,31 +107,8 @@
     {t:'سایت آپلود', s:'Image Upload', u:'https://imgurl.ir/', i:'upload', g:'from-[#4a6541] to-[#111827]'}
   ];
 
-  document.getElementById('mainCards').innerHTML = main.map(c => `
-    <a href="${c.u}" target="_blank" rel="noopener" class="group relative block bg-white rounded-[2rem] border-b-[6px] border-[#5C7D52] shadow-[0_10px_30px_rgb(0,0,0,0.06)] hover:-translate-y-2 hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-300 ease-in-out">
-      <span class="absolute -top-7 left-8 z-20 w-16 h-16 rounded-2xl bg-[#5C7D52] text-white flex items-center justify-center shadow-lg group-hover:-translate-y-1 transition-all duration-300">${svg(c.i,28)}</span>
-      <div class="relative h-52 overflow-hidden rounded-t-[2rem] bg-gradient-to-br ${c.g}">
-        <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(#fff 2px,transparent 2px);background-size:28px 28px"></div>
-        <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 400 60" preserveAspectRatio="none" height="48"><path d="M0 60V28C80 4 160 0 240 14s110 22 160 4v14Z" fill="#fff"/><rect y="56" width="400" height="4" fill="#fff"/></svg>
-      </div>
-      <div class="px-8 pt-8 pb-10" dir="rtl">
-        <h3 class="text-xl font-bold text-[#111827]">${c.t}</h3>
-        <p class="mt-2 text-sm text-gray-500" dir="ltr">${c.s}</p>
-        <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#5C7D52]" dir="ltr">Open ${svg('arrow',16)}</span>
-      </div>
-    </a>`).join('');
-
-  document.getElementById('projCards').innerHTML = proj.map(c => `
-    <a href="${c.u}" target="_blank" rel="noopener" class="group relative block aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-br ${c.g}">
-      <div class="absolute inset-0 flex items-center justify-center text-white/15 group-hover:scale-105 transition-transform duration-700">${svg(c.i,160)}</div>
-      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-      <div class="absolute bottom-0 left-0 p-7 translate-y-4 group-hover:translate-y-0 transition-all duration-500 ease-in-out">
-        <p class="text-sm font-semibold text-[#74b72e]">${c.s}</p>
-        <h3 class="mt-1 text-2xl font-bold text-white">${c.t}</h3>
-      </div>
-    </a>`).join('');
-
-  document.getElementById('footLinks').innerHTML = [...main, ...proj].map(c => `<a href="${c.u}" target="_blank" rel="noopener" class="hover:text-white transition-colors duration-300">${c.t}</a>`).join('');
+  document.getElementById('glassLinks').innerHTML = [...main, ...proj].map((c,n) => `
+    <a href="${c.u}" target="_blank" rel="noopener" class="glass" style="animation-delay:${(0.4+n*0.35).toFixed(2)}s">${svg(c.i,20)}<span>${c.t}</span></a>`).join('');
   hydrate();
 </script>
 </body>
