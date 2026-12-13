@@ -7,7 +7,7 @@
 <meta name="description" content="Free Zone — all our links in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = { theme: { extend: {
@@ -62,6 +62,27 @@
   .load-bar{width:200px;height:5px;border-radius:9px;background:rgba(255,255,255,.7);overflow:hidden}
   .load-bar i{display:block;height:100%;width:40%;border-radius:9px;background:#5C7D52;animation:load 1.3s ease-in-out infinite}
   @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+  .love-head{background:rgba(110,6,32,.85);color:#fff}
+  .love-head .bg-brand{background:#fff;color:#c1123f}
+  .love{position:relative;overflow:hidden;text-align:center;color:#fff;padding:112px 16px 90px;background:radial-gradient(circle at 50% 58%,#ff4d6d 0%,#c1123f 40%,#6e0620 100%)}
+  .love::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#F4F4F4)}
+  .love>*:not(.love-hearts){position:relative;z-index:1}
+  .love-kicker{font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#ffc2cf}
+  .love-title{margin:10px 0 0;font-size:clamp(34px,10vw,64px);font-weight:800;text-shadow:0 0 24px rgba(255,190,205,.8)}
+  .couple{display:flex;align-items:center;justify-content:center;gap:4px;max-width:640px;margin:14px auto}
+  .name{flex:1;font-family:'Great Vibes','Dancing Script',cursive;font-style:italic;font-size:clamp(30px,9vw,68px);text-shadow:0 0 14px #fff,0 0 34px #ff7a93}
+  .core{position:relative;width:clamp(110px,32vw,210px);height:clamp(110px,32vw,210px);display:flex;align-items:center;justify-content:center;flex:none}
+  .heart{position:absolute;width:100%;height:100%;fill:#ff1f4f;stroke:#ffd1da;stroke-width:.4;filter:drop-shadow(0 0 22px #ff6b88);animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{0%,40%,100%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1.02)}}
+  .amp{position:relative;z-index:2;font-weight:800;font-size:clamp(15px,4vw,26px);margin-top:-10px}
+  .pulse{position:absolute;left:-60%;width:220%;height:60%;fill:none;stroke:#fff;stroke-width:2;opacity:.6}
+  .pulse path{stroke-dasharray:30 70;animation:ecg 2.4s linear infinite}
+  @keyframes ecg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  .love-wish{font-size:18px;font-weight:700;line-height:2}
+  .love-sub{margin-top:8px;font-size:13px;color:#ffc2cf}
+  .lh{position:absolute;bottom:-30px;opacity:0;animation:floatUp linear infinite}
+  @keyframes floatUp{15%{opacity:.9}100%{transform:translateY(-620px) rotate(25deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.heart,.pulse path,.lh{animation:none}}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
@@ -93,7 +114,7 @@
 </script>
 
 <!-- HEADER -->
-<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-[#F4F4F4]/70">
+<header class="love-head fixed top-0 inset-x-0 z-50 backdrop-blur-md">
   <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
     <a href="#" class="flex items-center gap-2 font-extrabold text-xl tracking-tight">
       <span class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center"><svg class="ic" data-i="leaf" width="20" height="20"></svg></span>
@@ -104,15 +125,27 @@
 </header>
 
 <main>
+<!-- LOVE -->
+<section class="love">
+  <div class="love-hearts" id="loveHearts" aria-hidden="true"></div>
+  <p class="love-kicker">Welcome to Free Zone</p>
+  <h1 class="love-title" dir="rtl">عشق‌تون مبارک</h1>
+  <div class="couple" dir="ltr">
+    <span class="name">Elin</span>
+    <div class="core" aria-label="عشق">
+      <svg class="pulse" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M0 40H80l10-14 12 34 12-48 12 40 8-12H166l10-14 12 34 12-48 12 40 8-12H300"/></svg>
+      <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12.2 2 8.3 2 5.4 4.3 3 7.2 3c1.9 0 3.7 1 4.8 2.7C13.100 4 14.900 3 16.800 3 19.700 3 22 5.400 22 8.300c0 3.900-3 7.200-10 12.700Z"/></svg>
+      <span class="amp">E ♥ M</span>
+    </div>
+    <span class="name">Mohsen</span>
+  </div>
+  <p class="love-wish" dir="rtl">دو تا قلب، یه ضربان ❤️<br>خوشبختی‌تون همیشگی باشه</p>
+  <p class="love-sub" dir="rtl">همه‌ی لینک‌های گروه، یک‌جا و در دسترس.</p>
+</section>
+
 <!-- HERO -->
 <section class="relative overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-8 min-h-[calc(100vh-100px)] pt-28 pb-12 flex flex-col lg:flex-row items-center gap-8 relative">
-    <div class="relative z-10 w-full lg:w-[45%]">
-      <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-brand mb-5">Welcome to</p>
-      <h1 class="text-[3rem] sm:text-[4rem] lg:text-[5.5rem] font-extrabold leading-[1.1] tracking-tight text-[#0F172A]">Free <span class="text-brand">Zone</span></h1>
-      <p class="mt-6 text-lg text-gray-600 max-w-md" dir="rtl">همه‌ی لینک‌های گروه، یک‌جا و در دسترس.</p>
-    </div>
-
     <div class="stage lg:flex-1">
       <video autoplay loop muted playsinline src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/floating_island_bg_hero.mp4"></video>
       <div class="birds" id="birds" aria-hidden="true"></div>
@@ -176,6 +209,9 @@
   document.getElementById('glassLinks').innerHTML = [...main, ...proj].map((c,n) => `
     <a href="${c.u}" target="_blank" rel="noopener" class="glass" style="animation-delay:${(3.2+n*0.35).toFixed(2)}s">${svg(c.i,20)}<span>${c.t}</span></a>`).join('');
   hydrate();
+
+  document.getElementById('loveHearts').innerHTML = Array.from({length:22},(_,i)=>
+    `<span class="lh" style="left:${(i*43)%97}%;font-size:${12+(i%5)*5}px;animation-duration:${6+i%6}s;animation-delay:-${(i*1.3)%9}s">${['❤️','💕','💗','🌹'][i%4]}</span>`).join('');
 
   document.getElementById('leaves').innerHTML = Array.from({length:12},(_,i)=>
     `<span class="leaf" style="left:${(i*8.3+2).toFixed(1)}%;animation-duration:${7+i%5}s;animation-delay:-${(i*1.7)%9}s">${svg('leaf',14+(i%3)*4)}</span>`).join('');
