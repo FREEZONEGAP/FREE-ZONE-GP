@@ -83,18 +83,28 @@
   .lh{position:absolute;bottom:-30px;opacity:0;animation:floatUp linear infinite}
   @keyframes floatUp{15%{opacity:.9}100%{transform:translateY(-620px) rotate(25deg);opacity:0}}
   @media (prefers-reduced-motion:reduce){.heart,.pulse path,.lh{animation:none}}
+  .t-love,.love-load .t-main{display:none}
+  .love-load .t-love{display:flex;align-items:center;gap:12px;white-space:nowrap;font-family:'Great Vibes','Dancing Script',cursive;font-style:italic;font-size:clamp(34px,11vw,64px)}
+  .t-love b{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+  #loader.love-load{background:radial-gradient(circle at 50% 45%,#ff6b85 0%,#c1123f 50%,#6e0620 100%)}
+  .love-load .load-title{color:#fff;text-shadow:0 0 14px #fff,0 0 34px #ff2d5b}
+  .love-load .load-bar{background:rgba(255,255,255,.25)}
+  .love-load .load-bar i{background:#fff}
+  .love-load .mist{opacity:.45}
+  .love-load .lh{font-style:normal}
 </style>
 <noscript><style>#loader{display:none}</style></noscript>
 </head>
 <body>
 
 <!-- LOADING -->
-<div id="loader" role="status" aria-label="در حال بارگذاری">
+<!-- لودینگ عاشقانه موقت است: برای برگشت به حالت سبز، class="love-load" را پاک کن -->
+<div id="loader" class="love-load" role="status" aria-label="در حال بارگذاری">
   <video class="fall-video" autoplay loop muted playsinline src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/floating_island_bg_hero.mp4"></video>
   <div class="spray" aria-hidden="true"></div>
   <div class="mist" aria-hidden="true"></div>
   <div class="load-info">
-  <div class="load-title">Free Zone 💚</div>
+  <div class="load-title"><span class="t-main">Free Zone 💚</span><span class="t-love" dir="ltr">Elin <b>❤️</b> Mohsen</span></div>
     <div class="load-bar"><i></i></div>
   </div>
 </div>
@@ -108,6 +118,8 @@
       if (closing) return; closing = true;
       setTimeout(() => { box.classList.add('done'); setTimeout(() => box.remove(), 1400); }, Math.max(0, 3000 - (Date.now() - start)));
     };
+    if (box.classList.contains('love-load')) box.insertAdjacentHTML('beforeend', Array.from({length:18}, (_,i) =>
+      `<span class="lh" aria-hidden="true" style="left:${(i*41)%95}%;font-size:${14+(i%4)*7}px;animation-duration:${3+i%4}s;animation-delay:-${(i*0.7%4).toFixed(1)}s">${['❤️','💕','💗','🌹'][i%4]}</span>`).join(''));
     v.addEventListener('canplay', close);
     setTimeout(close, 6000);
   })();
